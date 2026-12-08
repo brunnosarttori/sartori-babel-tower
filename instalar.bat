@@ -4,11 +4,20 @@ title Sartori Babel Tower - Installer
 cd /d "%~dp0"
 
 REM ============================================================
-REM  MENU DE IDIOMA (em ingles simples para funcionar em qualquer PC)
+REM  VERIFICA SE JA EXISTE UMA PREFERENCIA DE IDIOMA SALVA
 REM ============================================================
+if exist "idioma.txt" (
+    set /p LANG_CHOICE=<idioma.txt
+    goto :aplicar_idioma
+)
+
+REM ============================================================
+REM  MENU DE IDIOMA (aparece apenas na primeira vez)
+REM ============================================================
+cls
 echo.
 echo   ============================================================
-echo   Sartori Babel Tower
+echo   Sartori Babel Tower - Setup
 echo   ============================================================
 echo.
 echo   Select your language / Seleccione su idioma:
@@ -23,8 +32,12 @@ echo   7. Chinese
 echo   8. Deutsch
 echo   9. Russian
 echo.
-set /p "LANG_CHOICE=  Your choice (1-9) / Su eleccion: "
+set /p "LANG_CHOICE=  Your choice (1-9): "
 
+REM Salva a escolha para as proximas vezes
+echo %LANG_CHOICE% > idioma.txt
+
+:aplicar_idioma
 if "%LANG_CHOICE%"=="1" goto :lang_pt
 if "%LANG_CHOICE%"=="2" goto :lang_en
 if "%LANG_CHOICE%"=="3" goto :lang_es
@@ -37,7 +50,7 @@ if "%LANG_CHOICE%"=="9" goto :lang_ru
 goto :lang_en
 
 REM ============================================================
-REM  SUBROTINAS DE IDIOMA (definem todas as mensagens)
+REM  SUBROTINAS DE IDIOMA
 REM ============================================================
 :lang_pt
 chcp 65001 >nul 2>&1
@@ -60,7 +73,6 @@ set "MSG_CONFIG_TITLE=Instalado. Agora vamos configurar a chave."
 set "MSG_ENV_EXISTS=Ja existe um .env; a configuracao foi preservada."
 set "MSG_CONFIG_ASK=  Configurar a chave do Google agora"
 set "MSG_CONFIG_LATER=Quando quiser: rode configurar.bat e depois iniciar.bat"
-set "MSG_SEE_DOWNLOAD=Ver a pagina de download"
 set "MSG_NO_CURL=[x] Este Windows nao tem curl ou tar."
 set "MSG_NO_CURL_HINT=Eles vem no Windows 10 versao 1803 e mais novos."
 set "MSG_NO_CURL_ALT=Atualize o Windows, ou baixe o projeto manualmente em:"
@@ -96,7 +108,6 @@ set "MSG_CONFIG_TITLE=Installed. Now let's configure the key."
 set "MSG_ENV_EXISTS=An .env already exists; your settings were preserved."
 set "MSG_CONFIG_ASK=  Configure the Google key now"
 set "MSG_CONFIG_LATER=When you want: run configurar.bat and then iniciar.bat"
-set "MSG_SEE_DOWNLOAD=Open the download page"
 set "MSG_NO_CURL=[x] This Windows does not have curl or tar."
 set "MSG_NO_CURL_HINT=They come with Windows 10 version 1803 and newer."
 set "MSG_NO_CURL_ALT=Update Windows, or download the project manually at:"
@@ -132,7 +143,6 @@ set "MSG_CONFIG_TITLE=Instalado. Ahora vamos a configurar la clave."
 set "MSG_ENV_EXISTS=Ya existe un .env; la configuracion se ha conservado."
 set "MSG_CONFIG_ASK=  Configurar la clave de Google ahora"
 set "MSG_CONFIG_LATER=Cuando quieras: ejecuta configurar.bat y luego iniciar.bat"
-set "MSG_SEE_DOWNLOAD=Abrir la pagina de descarga"
 set "MSG_NO_CURL=[x] Este Windows no tiene curl ni tar."
 set "MSG_NO_CURL_HINT=Vienen en Windows 10 version 1803 y posteriores."
 set "MSG_NO_CURL_ALT=Actualiza Windows o descarga el proyecto manualmente en:"
@@ -168,7 +178,6 @@ set "MSG_CONFIG_TITLE=Installato. Ora configuriamo la chiave."
 set "MSG_ENV_EXISTS=Esiste gia un .env; le tue impostazioni sono state conservate."
 set "MSG_CONFIG_ASK=  Configurare ora la chiave Google"
 set "MSG_CONFIG_LATER=Quando vuoi: esegui configurar.bat e poi iniciar.bat"
-set "MSG_SEE_DOWNLOAD=Aprire la pagina di download"
 set "MSG_NO_CURL=[x] Questo Windows non ha curl o tar."
 set "MSG_NO_CURL_HINT=Sono inclusi in Windows 10 versione 1803 e successivi."
 set "MSG_NO_CURL_ALT=Aggiorna Windows o scarica il progetto manualmente da:"
@@ -204,7 +213,6 @@ set "MSG_CONFIG_TITLE=Installe. Configurons maintenant la cle."
 set "MSG_ENV_EXISTS=Un .env existe deja; vos parametres ont ete conserves."
 set "MSG_CONFIG_ASK=  Configurer la cle Google maintenant"
 set "MSG_CONFIG_LATER=Quand vous voulez: executez configurar.bat puis iniciar.bat"
-set "MSG_SEE_DOWNLOAD=Ouvrir la page de telechargement"
 set "MSG_NO_CURL=[x] Ce Windows n'a pas curl ou tar."
 set "MSG_NO_CURL_HINT=Ils sont inclus dans Windows 10 version 1803 et plus recents."
 set "MSG_NO_CURL_ALT=Mettez Windows a jour, ou telechargez le projet manuellement sur:"
@@ -240,7 +248,6 @@ set "MSG_CONFIG_TITLE=تم التثبيت. الآن سنقوم بإعداد ال
 set "MSG_ENV_EXISTS=يوجد ملف .env بالفعل؛ تم حفظ إعداداتك."
 set "MSG_CONFIG_ASK=  إعداد مفتاح Google الآن"
 set "MSG_CONFIG_LATER=عندما تريد: شغّل configurar.bat ثم iniciar.bat"
-set "MSG_SEE_DOWNLOAD=فتح صفحة التنزيل"
 set "MSG_NO_CURL=[x] لا يحتوي هذا الويندوز على curl أو tar."
 set "MSG_NO_CURL_HINT=إنها تأتي مع ويندوز 10 الإصدار 1803 وما بعده."
 set "MSG_NO_CURL_ALT=قم بتحديث الويندوز، أو حمّل المشروع يدويًا من:"
@@ -276,7 +283,6 @@ set "MSG_CONFIG_TITLE=已安装。现在让我们配置密钥。"
 set "MSG_ENV_EXISTS=已存在 .env；您的设置已保留。"
 set "MSG_CONFIG_ASK=  现在配置 Google 密钥"
 set "MSG_CONFIG_LATER=需要时：运行 configurar.bat 然后再运行 iniciar.bat"
-set "MSG_SEE_DOWNLOAD=打开下载页面"
 set "MSG_NO_CURL=[x] 此 Windows 没有 curl 或 tar。"
 set "MSG_NO_CURL_HINT=它们随 Windows 10 1803 版本及更高版本提供。"
 set "MSG_NO_CURL_ALT=请更新 Windows，或从以下地址手动下载项目："
@@ -312,7 +318,6 @@ set "MSG_CONFIG_TITLE=Installiert. Jetzt konfigurieren wir den Schluessel."
 set "MSG_ENV_EXISTS=Es existiert bereits eine .env; deine Einstellungen wurden beibehalten."
 set "MSG_CONFIG_ASK=  Google-Schluessel jetzt konfigurieren"
 set "MSG_CONFIG_LATER=Wenn du moechtest: fuehre configurar.bat und dann iniciar.bat aus"
-set "MSG_SEE_DOWNLOAD=Download-Seite oeffnen"
 set "MSG_NO_CURL=[x] Dieses Windows hat weder curl noch tar."
 set "MSG_NO_CURL_HINT=Sie sind in Windows 10 Version 1803 und neuer enthalten."
 set "MSG_NO_CURL_ALT=Aktualisiere Windows oder lade das Projekt manuell herunter von:"
@@ -348,7 +353,6 @@ set "MSG_CONFIG_TITLE=Установлено. Теперь настроим кл
 set "MSG_ENV_EXISTS=Файл .env уже существует; ваши настройки сохранены."
 set "MSG_CONFIG_ASK=  Настроить ключ Google сейчас"
 set "MSG_CONFIG_LATER=Когда захотите: запустите configurar.bat, а затем iniciar.bat"
-set "MSG_SEE_DOWNLOAD=Открыть страницу загрузки"
 set "MSG_NO_CURL=[x] В этом Windows нет curl или tar."
 set "MSG_NO_CURL_HINT=Они входят в Windows 10 версии 1803 и новее."
 set "MSG_NO_CURL_ALT=Обновите Windows или скачайте проект вручную по адресу:"
@@ -364,7 +368,7 @@ set "MSG_PRESS_KEY=Нажмите любую клавишу для продол�
 goto :run
 
 REM ============================================================
-REM  INICIO DA INSTALACAO (com todas as mensagens ja definidas)
+REM  INICIO DA INSTALACAO
 REM ============================================================
 :run
 cls
@@ -379,19 +383,45 @@ REM ---------- ferramentas do proprio Windows ----------
 where curl >nul 2>&1 || goto :semcurl
 where tar  >nul 2>&1 || goto :semcurl
 
-REM ---------- Node.js ----------
+REM ---------- Node.js (procura em varios locais) ----------
+set "NODE_FOUND=0"
+
+REM 1. Tenta o PATH padrao primeiro
 where node >nul 2>&1
-if errorlevel 1 (
-    echo   %MSG_NODE_MISSING%
-    echo.
-    echo   %MSG_NODE_NEED%
-    echo   %MSG_NODE_DOWNLOAD%
-    echo   %MSG_NODE_INSTALL_AFTER%
-    echo.
-    choice /C SN /M "%MSG_NODE_OPEN%"
-    if !errorlevel! equ 1 start https://nodejs.org
-    goto :fim
+if not errorlevel 1 (
+    set "NODE_FOUND=1"
+    goto :node_ok
 )
+
+REM 2. Procura em locais comuns do Windows
+if exist "C:\Program Files\nodejs\node.exe" (
+    set "PATH=C:\Program Files\nodejs;%PATH%"
+    set "NODE_FOUND=1"
+    goto :node_ok
+)
+
+if exist "C:\Program Files (x86)\nodejs\node.exe" (
+    set "PATH=C:\Program Files (x86)\nodejs;%PATH%"
+    set "NODE_FOUND=1"
+    goto :node_ok
+)
+
+if exist "%LOCALAPPDATA%\Programs\nodejs\node.exe" (
+    set "PATH=%LOCALAPPDATA%\Programs\nodejs;%PATH%"
+    set "NODE_FOUND=1"
+    goto :node_ok
+)
+
+if exist "%APPDATA%\nvm\current\node.exe" (
+    set "PATH=%APPDATA%\nvm\current;%PATH%"
+    set "NODE_FOUND=1"
+    goto :node_ok
+)
+
+REM 3. Se nada funcionou, mostra erro
+if "%NODE_FOUND%"=="0" goto :semnode
+
+:node_ok
 for /f "tokens=*" %%v in ('node -v') do set "NODEV=%%v"
 echo   [ok] Node.js !NODEV!
 
@@ -456,6 +486,17 @@ if !errorlevel! equ 1 (
 goto :fim
 
 REM ============================================================
+:semnode
+echo   %MSG_NODE_MISSING%
+echo.
+echo   %MSG_NODE_NEED%
+echo   %MSG_NODE_DOWNLOAD%
+echo   %MSG_NODE_INSTALL_AFTER%
+echo.
+choice /C SN /M "%MSG_NODE_OPEN%"
+if !errorlevel! equ 1 start https://nodejs.org
+goto :fim
+
 :semcurl
 echo   %MSG_NO_CURL%
 echo   %MSG_NO_CURL_HINT%
