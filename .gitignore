@@ -1,0 +1,40 @@
+# Segredos e configuração local
+.env
+.env.backup-*
+*.key
+*.pem
+certs/
+
+# Dependências e artefatos
+node_modules/
+logs/
+*.log
+babel.tgz
+_publicar/
+
+# Arquivos pessoais de teste
+minha-voz.*
+*.wav
+*.mp3
+*.pkf
+*.mp4
+
+# Notas de trabalho, não fazem parte do projeto
+registro-sessao-*.md
+OPÇOES.md
+diag-temp.mjs
+teste-integracao.mjs
+
+.DS_Store
+Thumbs.db
+
+# Utilitario local, nao faz parte do projeto publicado
+limpar-historico.bat
+
+# Backups locais das edicoes
+*.bak
+*.bak-*
+*.bak2-*
+*.bak3-*
+_publicar/
+_teste-*.mjs

@@ -1,0 +1,19 @@
+{
+  "name": "sartori-babel-tower",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Videochamada com traducao de voz em tempo real usando Gemini Live Translate",
+  "type": "module",
+  "main": "server/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "check": "node scripts/check-live-api.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

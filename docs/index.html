@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sartori Babel Tower — videochamada com tradução de voz em tempo real</title>
+<meta name="description" content="Videochamada com tradução de voz em tempo real. Você fala, a outra pessoa ouve no idioma dela. Código aberto, roda na sua máquina." />
+<meta property="og:title" content="Sartori Babel Tower" />
+<meta property="og:description" content="Videochamada com tradução de voz em tempo real." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#128508;</text></svg>" />
+<style>
+:root{--bg:#0b0d12;--elev:#141821;--elev2:#1c222e;--line:#262d3b;--text:#e9edf5;
+  --dim:#99a3b8;--faint:#6b7589;--accent:#2f6fff;
+  --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
+  line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:780px;margin:0 auto;padding:0 22px 90px}
+.topo{position:sticky;top:0;z-index:10;background:rgba(11,13,18,.92);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line);margin-bottom:46px}
+.topo__in{max-width:780px;margin:0 auto;padding:12px 22px;display:flex;
+  align-items:center;justify-content:space-between;gap:14px}
+.marca{display:flex;align-items:center;gap:10px;font-weight:650;font-size:15px}
+.marca i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-style:normal;
+  background:linear-gradient(145deg,var(--accent),#1a49b8);font-size:12px;font-weight:800}
+.sel{display:flex;gap:4px;background:var(--elev2);border:1px solid var(--line);
+  border-radius:99px;padding:3px}
+.sel button{border:0;background:transparent;color:var(--dim);font:inherit;font-size:12.5px;
+  padding:5px 13px;border-radius:99px;cursor:pointer}
+.sel button:hover{color:var(--text)}
+.sel button.ativo{background:var(--accent);color:#fff}
+.hero{padding:18px 0 8px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.1;margin:0 0 12px;letter-spacing:-1px;font-weight:720}
+h1 span{color:var(--accent)}
+.tag{font-size:17px;color:var(--dim);margin:0 0 20px}
+.intro{font-size:16.5px;margin:0 0 26px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 22px;border-radius:10px;text-decoration:none;
+  border:1px solid var(--line);background:var(--elev2);color:var(--text);font-weight:580;font-size:14.5px}
+.btn:hover{background:#242b39}
+.btn--primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn--primary:hover{background:#4780ff}
+h2{font-size:21px;margin:52px 0 16px;letter-spacing:-.3px;font-weight:660;
+  padding-bottom:9px;border-bottom:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;font-weight:620}
+p{margin:0 0 14px}
+.cards{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:640px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--elev);border:1px solid var(--line);border-radius:13px;padding:16px}
+.card p{margin:0;font-size:14px;color:var(--dim)}
+dl{margin:0}
+dt{font-weight:620;margin-top:14px}
+dd{margin:3px 0 0;color:var(--dim);font-size:14.5px}
+ol.passos{list-style:none;counter-reset:p;padding:0;margin:0}
+ol.passos li{counter-increment:p;position:relative;padding:0 0 18px 46px}
+ol.passos li::before{content:counter(p);position:absolute;left:0;top:-2px;width:30px;height:30px;
+  border-radius:99px;background:var(--accent);display:grid;place-items:center;
+  font-weight:700;font-size:14px;color:#fff}
+ol.passos strong{display:block;margin-bottom:2px}
+ol.passos span{color:var(--dim);font-size:14.5px}
+ul.grade{display:grid;gap:8px;grid-template-columns:1fr;padding:0;margin:0;list-style:none}
+@media(min-width:640px){ul.grade{grid-template-columns:1fr 1fr}}
+ul.grade li{padding:9px 13px;background:var(--elev);border:1px solid var(--line);
+  border-radius:9px;font-size:14px}
+ul.simples{padding-left:20px;margin:0;color:var(--dim)}
+ul.simples li{margin-bottom:9px;font-size:14.5px}
+.autor{border:1px solid var(--line);background:var(--elev);border-radius:14px;
+  padding:22px 24px}
+.autor p{margin:0 0 15px;color:var(--dim);font-size:15px}
+.autor p strong{color:var(--text)}
+.autor p:last-child{margin-bottom:0}
+.redes__rot{margin:20px 0 10px!important;font-size:14px}
+.redes{display:flex;flex-wrap:wrap;gap:8px}
+.redes a{display:inline-flex;align-items:baseline;gap:7px;text-decoration:none;
+  border:1px solid var(--line);background:var(--elev2);color:var(--dim);
+  border-radius:99px;padding:8px 15px;font-size:13.5px;line-height:1}
+.redes a:hover{border-color:var(--accent);color:var(--text)}
+.redes a b{color:var(--text);font-weight:620;font-size:14px}
+.rodape{border-top:1px solid var(--line);margin-top:60px;padding-top:22px;
+  color:var(--faint);font-size:13px;text-align:center}
+.rodape a{color:var(--dim)}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="topo__in">
+    <div class="marca"><i>BT</i>Sartori Babel Tower</div>
+    <nav class="sel"><button type="button" data-ir="pt" class="ativo">Português</button><button type="button" data-ir="en">English</button><button type="button" data-ir="es">Español</button></nav>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="idioma" data-idioma="pt">
+<section class="hero">
+<h1>Sartori <span>Babel Tower</span></h1>
+<p class="tag">Videochamada com tradução de voz em tempo real</p>
+<p class="intro">Você fala português. A outra pessoa ouve, na sua voz, em inglês. Ela responde, e você ouve em português. Sem intérprete, sem legenda para decifrar, sem instalar aplicativo no celular de ninguém — só um link.</p>
+<div class="cta"><a class="btn btn--primary" href="#instalacao-pt">Instalar</a>
+<a class="btn" href="https://github.com/brunnosarttori/sartori-babel-tower">Ver no GitHub</a></div>
+</section>
+<h2>Como funciona</h2><div class="cards">
+<div class="card"><h3>O vídeo nunca passa por servidor nenhum</h3><p>Câmera e voz original vão direto de um navegador para o outro, por WebRTC. Só o áudio que precisa de tradução sai da sua rede.</p></div>
+<div class="card"><h3>A tradução é contínua, não por turnos</h3><p>O modelo começa a traduzir enquanto a pessoa ainda fala, como um intérprete de cabine. Não espera a frase terminar.</p></div>
+<div class="card"><h3>Nada fica guardado</h3><p>As salas existem só na memória, enquanto a chamada acontece. Quando o último participante sai, não resta nada.</p></div>
+</div>
+<h2>O que você precisa</h2><dl>
+<dt>Windows 10 ou 11</dt><dd>O instalador é um .bat. O servidor em si roda em qualquer sistema com Node.js.</dd>
+<dt>Node.js 20 ou mais novo</dt><dd>Gratuito, em nodejs.org.</dd>
+<dt>Uma chave do Google AI Studio</dt><dd>Gratuita, em aistudio.google.com/api-keys. É ela que faz a tradução.</dd>
+<dt>Qualquer navegador atual</dt><dd>Chrome, Safari, Edge, Firefox, Samsung Internet. <strong>No celular funciona em qualquer navegador, e ninguém instala aplicativo: é só abrir o link.</strong> Fones são obrigatórios, senão a tradução volta pelo microfone.</dd>
+</dl>
+<h2 id="instalacao-pt">Instalação</h2><ol class="passos">
+<li><strong>Crie uma pasta vazia</strong><span>Onde você quiser, por exemplo dentro de Documentos.</span></li>
+<li><strong>Baixe o instalador para dentro dela</strong><span>É um arquivo só, chamado instalar.bat.</span></li>
+<li><strong>Dê dois cliques</strong><span>Ele baixa o projeto, instala o que falta e pergunta a sua chave do Google — conferindo se ela funciona antes de gravar.</span></li>
+</ol>
+<h2>Como usar</h2><ol class="passos">
+<li><strong>Rode o iniciar.bat</strong><span>Sobe o servidor, abre um túnel seguro e te entrega um link público, já copiado para a área de transferência.</span></li>
+<li><strong>Mande o link</strong><span>Por WhatsApp, e-mail, como preferir. Quem receber abre e entra direto: não há código nem sala para digitar.</span></li>
+<li><strong>Escolham os idiomas</strong><span>Cada um escolhe o seu. Tudo que o outro disser chega traduzido para o idioma que você escolheu.</span></li>
+<li><strong>Fale normalmente</strong><span>A legenda mostra o original e a tradução. O histórico guarda a conversa e pode ser exportado ao final.</span></li>
+</ol>
+<h2>Recursos</h2><ul class="grade">
+<li>Até 4 pessoas por sala, cada uma num idioma</li>
+<li>13 idiomas de tradução, com português do Brasil e de Portugal separados</li>
+<li>Interface em 10 idiomas, detectada pelo navegador</li>
+<li>Legendas do original e da tradução, simultâneas</li>
+<li>Volume separado para a voz original e a traduzida</li>
+<li>Indicador de quem está falando</li>
+<li>Histórico da conversa, exportável em texto</li>
+<li>Funciona em qualquer navegador de celular, sem instalar aplicativo, com ou sem câmera</li>
+<li>Entra só com voz se não houver webcam</li>
+<li>Medidor de latência ao vivo</li>
+</ul>
+<h2>Latência, sem maquiagem</h2>
+<p>Entre o começo da fala e o primeiro som traduzido passam cerca de <strong>2 segundos</strong>. Medimos isso com voz real, várias vezes, em condições diferentes, e o número quase não varia.</p><p>Esse tempo é do modelo, não da sua conexão. Entregando a frase inteira de uma vez, sem esperar nada, ele ainda leva 1,4 segundo para começar a falar — é o tempo que precisa para entender a estrutura da frase antes de se comprometer com a tradução. Não há ajuste de rede que mude isso.</p><p>Na prática, em conversa com turnos curtos, funciona. Em monólogos longos a tradução vai ficando para trás, porque o idioma de destino costuma levar mais tempo para dizer a mesma coisa.</p>
+<h2>Custo e limites</h2><p>A camada gratuita do Google cobre o uso, e <strong>não há limite mensal</strong>. O limite é de simultaneidade: até <strong>6 chamadas de duas pessoas ao mesmo tempo</strong>. Mil pessoas podem usar ao longo do mês, desde que não estejam todas na linha no mesmo instante.</p><p>Se precisar de mais, o plano pago do Google custa cerca de US$ 4,42 por hora de conversa entre duas pessoas.</p>
+<h2>Privacidade</h2><dl>
+<dt>O áudio vai para o Google</dt><dd>É lá que a tradução acontece. Não há como traduzir sem enviar a voz.</dd>
+<dt>No plano gratuito, os dados são usados para melhorar os produtos do Google</dt><dd>Está na tabela de preços oficial. No plano pago, não são. Para conversa de cliente, isso é uma decisão de contrato, não de engenharia.</dd>
+<dt>O projeto não guarda nada</dt><dd>Sem banco de dados, sem gravação, sem registro de quem falou com quem. O histórico vive na aba do navegador e some quando ela fecha.</dd>
+<dt>Avise as pessoas</dt><dd>Gravar ou traduzir uma conversa pode exigir consentimento onde você mora. A responsabilidade é de quem usa.</dd>
+</dl>
+<h2>Limitações conhecidas</h2><ul class="simples">
+<li>A tradução leva cerca de 2 segundos para começar, e isso não tem conserto pelo nosso lado.</li>
+<li>A detecção de idioma se confunde entre espanhol e português — o próprio Google documenta isso. Afeta a legenda do original, não a tradução.</li>
+<li>A imitação da voz pode oscilar em pausas longas ou com troca rápida de falantes. Dá para fixar uma voz única se incomodar.</li>
+<li>Acima de 4 pessoas o vídeo em malha degrada, e cada idioma a mais multiplica o consumo.</li>
+<li>Em redes com NAT restrito o vídeo pode não passar. A tradução continua funcionando, porque ela não é ponto a ponto.</li>
+</ul>
+<h2>Projeto aberto</h2><p>Código, documentação técnica e histórico de decisões no GitHub.</p>
+<p><a class="btn btn--primary" href="https://github.com/brunnosarttori/sartori-babel-tower">Ver no GitHub</a></p>
+<h2>Quem fez</h2>
+<div class="autor">
+<p>O Sartori Babel Tower foi criado por <strong>Bruno Sartori</strong>.</p>
+<p>Se isto te foi útil, dá uma olhada nos meus cursos. É lá que eu ensino, com calma, o que uso para construir coisas como esta.</p>
+<p><a class="btn btn--primary" href="https://www.brunnosarttori.com/cursos/">Conhecer os cursos</a></p>
+<p class="redes__rot">E me acompanhe por aqui:</p>
+<p class="redes"><a href="https://x.com/brunnosarttori"><b>X</b> @brunnosarttori</a><a href="https://www.instagram.com/brunnosarttori"><b>Instagram</b> @brunnosarttori</a><a href="https://www.tiktok.com/@brunnosarttori"><b>TikTok</b> @brunnosarttori</a></p>
+</div>
+</div>
+<div class="idioma" data-idioma="en" hidden>
+<section class="hero">
+<h1>Sartori <span>Babel Tower</span></h1>
+<p class="tag">Video calls with real-time voice translation</p>
+<p class="intro">You speak Portuguese. The other person hears English, in your voice. They answer, and you hear Portuguese. No interpreter, no subtitles to decipher, nothing to install on anyone's phone — just a link.</p>
+<div class="cta"><a class="btn btn--primary" href="#instalacao-en">Install</a>
+<a class="btn" href="https://github.com/brunnosarttori/sartori-babel-tower">View on GitHub</a></div>
+</section>
+<h2>How it works</h2><div class="cards">
+<div class="card"><h3>Video never touches a server</h3><p>Camera and original voice go straight from one browser to the other over WebRTC. Only the audio that needs translating leaves your network.</p></div>
+<div class="card"><h3>Translation is continuous, not turn-based</h3><p>The model starts translating while the person is still speaking, like a conference interpreter. It doesn't wait for the sentence to end.</p></div>
+<div class="card"><h3>Nothing is stored</h3><p>Rooms live in memory only, for as long as the call lasts. When the last person leaves, nothing remains.</p></div>
+</div>
+<h2>What you need</h2><dl>
+<dt>Windows 10 or 11</dt><dd>The installer is a .bat file. The server itself runs on any system with Node.js.</dd>
+<dt>Node.js 20 or newer</dt><dd>Free, at nodejs.org.</dd>
+<dt>A Google AI Studio key</dt><dd>Free, at aistudio.google.com/api-keys. This is what does the translating.</dd>
+<dt>Any current browser</dt><dd>Chrome, Safari, Edge, Firefox, Samsung Internet. <strong>On a phone it works in any browser, and nobody installs an app: they just open the link.</strong> Headphones are required, or the translation loops back through the microphone.</dd>
+</dl>
+<h2 id="instalacao-en">Installation</h2><ol class="passos">
+<li><strong>Create an empty folder</strong><span>Anywhere you like, for instance under Documents.</span></li>
+<li><strong>Download the installer into it</strong><span>A single file, called instalar.bat.</span></li>
+<li><strong>Double-click it</strong><span>It downloads the project, installs what's missing and asks for your Google key — checking that it works before saving it.</span></li>
+</ol>
+<h2>Using it</h2><ol class="passos">
+<li><strong>Run iniciar.bat</strong><span>It starts the server, opens a secure tunnel and hands you a public link, already copied to your clipboard.</span></li>
+<li><strong>Send the link</strong><span>By message, email, however you like. Whoever opens it joins directly: no code, no room name to type.</span></li>
+<li><strong>Each picks a language</strong><span>Everything the other person says arrives translated into the language you chose.</span></li>
+<li><strong>Talk normally</strong><span>Subtitles show both the original and the translation. The history keeps the conversation and can be exported at the end.</span></li>
+</ol>
+<h2>Features</h2><ul class="grade">
+<li>Up to 4 people per room, each in their own language</li>
+<li>13 translation languages, with Brazilian and European Portuguese kept separate</li>
+<li>Interface in 10 languages, detected from the browser</li>
+<li>Original and translated subtitles, side by side</li>
+<li>Separate volume for the original and the translated voice</li>
+<li>Speaking indicator</li>
+<li>Conversation history, exportable as text</li>
+<li>Works in any phone browser, with no app to install, with or without a camera</li>
+<li>Joins with voice only if there is no webcam</li>
+<li>Live latency meter</li>
+</ul>
+<h2>Latency, honestly</h2>
+<p>About <strong>2 seconds</strong> pass between the start of speech and the first translated sound. We measured this with real speech, repeatedly, under different conditions, and the number barely moves.</p><p>That time belongs to the model, not to your connection. Handed the whole sentence at once, with nothing to wait for, it still takes 1.4 seconds to start speaking — the time it needs to understand the sentence structure before committing to a translation. No amount of network tuning changes it.</p><p>In practice, with short conversational turns, it works. In long monologues the translation falls progressively behind, because the target language usually takes longer to say the same thing.</p>
+<h2>Cost and limits</h2><p>Google's free tier covers the usage, and <strong>there is no monthly cap</strong>. The limit is concurrency: up to <strong>6 two-person calls at the same time</strong>. A thousand people can use it over a month, as long as they are not all on the line at once.</p><p>If you need more, Google's paid tier costs roughly US$4.42 per hour of a two-person conversation.</p>
+<h2>Privacy</h2><dl>
+<dt>Audio goes to Google</dt><dd>That is where translation happens. There is no way to translate without sending the voice.</dd>
+<dt>On the free tier, data is used to improve Google's products</dt><dd>It says so in the official pricing table. On the paid tier it is not. For client conversations, that is a contractual decision, not an engineering one.</dd>
+<dt>The project stores nothing</dt><dd>No database, no recording, no log of who spoke to whom. History lives in the browser tab and disappears with it.</dd>
+<dt>Tell people</dt><dd>Recording or translating a conversation may require consent where you live. That responsibility is the user's.</dd>
+</dl>
+<h2>Known limitations</h2><ul class="simples">
+<li>Translation takes about 2 seconds to start, and nothing on our side fixes that.</li>
+<li>Language detection confuses Spanish and Portuguese — Google documents this. It affects the original subtitle, not the translation.</li>
+<li>Voice imitation can drift after long pauses or during rapid speaker changes. A fixed voice can be set instead.</li>
+<li>Above 4 people the mesh video degrades, and each extra language multiplies consumption.</li>
+<li>On restrictive NAT the video may not get through. Translation keeps working, since it is not peer-to-peer.</li>
+</ul>
+<h2>Open project</h2><p>Code, technical documentation and the decision log are on GitHub.</p>
+<p><a class="btn btn--primary" href="https://github.com/brunnosarttori/sartori-babel-tower">View on GitHub</a></p>
+<h2>Who made it</h2>
+<div class="autor">
+<p>Sartori Babel Tower was created by <strong>Bruno Sartori</strong>.</p>
+<p>If it was useful to you, have a look at my courses, where I teach what I use to build things like this. They are taught in Portuguese.</p>
+<p><a class="btn btn--primary" href="https://www.brunnosarttori.com/cursos/">See the courses</a></p>
+<p class="redes__rot">And follow along here:</p>
+<p class="redes"><a href="https://x.com/brunnosarttori"><b>X</b> @brunnosarttori</a><a href="https://www.instagram.com/brunnosarttori"><b>Instagram</b> @brunnosarttori</a><a href="https://www.tiktok.com/@brunnosarttori"><b>TikTok</b> @brunnosarttori</a></p>
+</div>
+</div>
+<div class="idioma" data-idioma="es" hidden>
+<section class="hero">
+<h1>Sartori <span>Babel Tower</span></h1>
+<p class="tag">Videollamada con traducción de voz en tiempo real</p>
+<p class="intro">Tú hablas portugués. La otra persona escucha inglés, con tu voz. Responde, y tú escuchas en portugués. Sin intérprete, sin subtítulos que descifrar, sin instalar nada en el móvil de nadie: solo un enlace.</p>
+<div class="cta"><a class="btn btn--primary" href="#instalacao-es">Instalar</a>
+<a class="btn" href="https://github.com/brunnosarttori/sartori-babel-tower">Ver en GitHub</a></div>
+</section>
+<h2>Cómo funciona</h2><div class="cards">
+<div class="card"><h3>El vídeo no pasa por ningún servidor</h3><p>Cámara y voz original van directo de un navegador a otro, por WebRTC. Solo el audio que necesita traducción sale de tu red.</p></div>
+<div class="card"><h3>La traducción es continua, no por turnos</h3><p>El modelo empieza a traducir mientras la persona todavía habla, como un intérprete de cabina. No espera a que termine la frase.</p></div>
+<div class="card"><h3>No se guarda nada</h3><p>Las salas existen solo en memoria, mientras dura la llamada. Cuando sale el último participante, no queda nada.</p></div>
+</div>
+<h2>Qué necesitas</h2><dl>
+<dt>Windows 10 u 11</dt><dd>El instalador es un .bat. El servidor en sí funciona en cualquier sistema con Node.js.</dd>
+<dt>Node.js 20 o más reciente</dt><dd>Gratis, en nodejs.org.</dd>
+<dt>Una clave de Google AI Studio</dt><dd>Gratis, en aistudio.google.com/api-keys. Es la que hace la traducción.</dd>
+<dt>Cualquier navegador actual</dt><dd>Chrome, Safari, Edge, Firefox, Samsung Internet. <strong>En el móvil funciona en cualquier navegador, y nadie instala ninguna app: basta con abrir el enlace.</strong> Los auriculares son obligatorios, o la traducción vuelve por el micrófono.</dd>
+</dl>
+<h2 id="instalacao-es">Instalación</h2><ol class="passos">
+<li><strong>Crea una carpeta vacía</strong><span>Donde quieras, por ejemplo en Documentos.</span></li>
+<li><strong>Descarga el instalador dentro</strong><span>Un solo archivo, llamado instalar.bat.</span></li>
+<li><strong>Haz doble clic</strong><span>Descarga el proyecto, instala lo que falta y te pide tu clave de Google, comprobando que funciona antes de guardarla.</span></li>
+</ol>
+<h2>Cómo usarlo</h2><ol class="passos">
+<li><strong>Ejecuta iniciar.bat</strong><span>Levanta el servidor, abre un túnel seguro y te entrega un enlace público, ya copiado al portapapeles.</span></li>
+<li><strong>Envía el enlace</strong><span>Por mensaje, correo, como prefieras. Quien lo abra entra directo: sin código ni sala que escribir.</span></li>
+<li><strong>Cada uno elige su idioma</strong><span>Todo lo que diga el otro llega traducido al idioma que elegiste.</span></li>
+<li><strong>Habla con normalidad</strong><span>Los subtítulos muestran el original y la traducción. El historial guarda la conversación y se puede exportar al final.</span></li>
+</ol>
+<h2>Funciones</h2><ul class="grade">
+<li>Hasta 4 personas por sala, cada una en su idioma</li>
+<li>13 idiomas de traducción, con portugués de Brasil y de Portugal separados</li>
+<li>Interfaz en 10 idiomas, detectada por el navegador</li>
+<li>Subtítulos del original y de la traducción, a la vez</li>
+<li>Volumen separado para la voz original y la traducida</li>
+<li>Indicador de quién está hablando</li>
+<li>Historial de la conversación, exportable como texto</li>
+<li>Funciona en cualquier navegador de móvil, sin instalar ninguna app, con o sin cámara</li>
+<li>Entra solo con voz si no hay cámara</li>
+<li>Medidor de latencia en vivo</li>
+</ul>
+<h2>Latencia, sin maquillaje</h2>
+<p>Entre el inicio del habla y el primer sonido traducido pasan unos <strong>2 segundos</strong>. Lo medimos con voz real, varias veces, en condiciones distintas, y el número apenas varía.</p><p>Ese tiempo es del modelo, no de tu conexión. Entregándole la frase entera de una vez, sin nada que esperar, sigue tardando 1,4 segundos en empezar a hablar: es lo que necesita para entender la estructura de la frase antes de comprometerse con una traducción. Ningún ajuste de red lo cambia.</p><p>En la práctica, con turnos cortos de conversación, funciona. En monólogos largos la traducción se va quedando atrás, porque el idioma de destino suele tardar más en decir lo mismo.</p>
+<h2>Coste y límites</h2><p>La capa gratuita de Google cubre el uso, y <strong>no hay límite mensual</strong>. El límite es de simultaneidad: hasta <strong>6 llamadas de dos personas a la vez</strong>. Mil personas pueden usarlo a lo largo del mes, mientras no estén todas en línea al mismo tiempo.</p><p>Si necesitas más, el plan de pago de Google cuesta unos 4,42 US$ por hora de conversación entre dos personas.</p>
+<h2>Privacidad</h2><dl>
+<dt>El audio va a Google</dt><dd>Ahí es donde ocurre la traducción. No hay forma de traducir sin enviar la voz.</dd>
+<dt>En el plan gratuito, los datos se usan para mejorar los productos de Google</dt><dd>Lo dice la tabla de precios oficial. En el plan de pago, no. Para conversaciones con clientes, es una decisión contractual, no de ingeniería.</dd>
+<dt>El proyecto no guarda nada</dt><dd>Sin base de datos, sin grabación, sin registro de quién habló con quién. El historial vive en la pestaña y desaparece con ella.</dd>
+<dt>Avisa a las personas</dt><dd>Grabar o traducir una conversación puede requerir consentimiento donde vives. La responsabilidad es de quien lo usa.</dd>
+</dl>
+<h2>Limitaciones conocidas</h2><ul class="simples">
+<li>La traducción tarda unos 2 segundos en empezar, y eso no tiene arreglo por nuestra parte.</li>
+<li>La detección de idioma confunde español y portugués; el propio Google lo documenta. Afecta al subtítulo del original, no a la traducción.</li>
+<li>La imitación de voz puede oscilar tras pausas largas o con cambios rápidos de hablante. Se puede fijar una voz única.</li>
+<li>Por encima de 4 personas el vídeo en malla se degrada, y cada idioma extra multiplica el consumo.</li>
+<li>En redes con NAT restrictivo el vídeo puede no pasar. La traducción sigue funcionando, porque no es punto a punto.</li>
+</ul>
+<h2>Proyecto abierto</h2><p>Código, documentación técnica e historial de decisiones en GitHub.</p>
+<p><a class="btn btn--primary" href="https://github.com/brunnosarttori/sartori-babel-tower">Ver en GitHub</a></p>
+<h2>Quién lo hizo</h2>
+<div class="autor">
+<p>Sartori Babel Tower fue creado por <strong>Bruno Sartori</strong>.</p>
+<p>Si te resultó útil, echa un vistazo a mis cursos, donde enseño lo que uso para construir cosas como esta. Se dictan en portugués.</p>
+<p><a class="btn btn--primary" href="https://www.brunnosarttori.com/cursos/">Ver los cursos</a></p>
+<p class="redes__rot">Y sígueme por aquí:</p>
+<p class="redes"><a href="https://x.com/brunnosarttori"><b>X</b> @brunnosarttori</a><a href="https://www.instagram.com/brunnosarttori"><b>Instagram</b> @brunnosarttori</a><a href="https://www.tiktok.com/@brunnosarttori"><b>TikTok</b> @brunnosarttori</a></p>
+</div>
+</div>
+  <p class="rodape">Sartori Babel Tower · <a href="https://www.brunnosarttori.com/cursos/">Bruno Sartori</a> · <a href="https://github.com/brunnosarttori/sartori-babel-tower">github.com/brunnosarttori/sartori-babel-tower</a></p>
+</main>
+
+<script>
+// Os tres idiomas ja estao na pagina, entao a troca e instantanea e o site
+// continua legivel sem JavaScript: quem chegar com script bloqueado le em
+// portugues, que e o bloco visivel por padrao.
+var botoes = document.querySelectorAll('[data-ir]');
+var blocos = document.querySelectorAll('.idioma');
+var LANGS = { pt: 'pt-BR', en: 'en', es: 'es' };
+
+function mostrar(codigo) {
+  for (var i = 0; i < blocos.length; i++) {
+    blocos[i].hidden = blocos[i].dataset.idioma !== codigo;
+  }
+  for (var j = 0; j < botoes.length; j++) {
+    botoes[j].classList.toggle('ativo', botoes[j].dataset.ir === codigo);
+  }
+  document.documentElement.lang = LANGS[codigo] || 'pt-BR';
+  try { localStorage.setItem('babel-site-idioma', codigo); } catch (erro) {}
+  history.replaceState(null, '', '#' + codigo);
+}
+
+for (var k = 0; k < botoes.length; k++) {
+  botoes[k].addEventListener('click', function () { mostrar(this.dataset.ir); });
+}
+
+var daUrl = location.hash.replace('#', '');
+var salvo = null;
+try { salvo = localStorage.getItem('babel-site-idioma'); } catch (erro) {}
+var doNavegador = (navigator.language || 'pt').slice(0, 2);
+var candidatos = [daUrl, salvo, doNavegador];
+for (var n = 0; n < candidatos.length; n++) {
+  if (candidatos[n] && LANGS[candidatos[n]]) {
+    if (candidatos[n] !== 'pt') mostrar(candidatos[n]);
+    break;
+  }
+}
+</script>
+</body>
+</html>

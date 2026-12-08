@@ -1,0 +1,27 @@
+[Unit]
+Description=Sartori Babel Tower
+Documentation=https://github.com/
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=babel
+WorkingDirectory=/opt/babel-tower
+ExecStart=/usr/bin/node server/index.js
+Restart=always
+RestartSec=3
+
+# O processo so precisa escrever em logs/; o resto do disco fica fora de alcance.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/babel-tower/logs
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=babel-tower
+
+[Install]
+WantedBy=multi-user.target

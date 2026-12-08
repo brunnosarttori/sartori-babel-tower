@@ -1,0 +1,121 @@
+# ---------------------------------------------------------------------------
+# Sartori Babel Tower atras do Nginx.
+#
+# Substitua SEU_DOMINIO e SUA_PORTA. Depois rode o certbot, que acrescenta o
+# bloco 443 e o redirecionamento. Os limites abaixo valem a leitura: eles
+# existem para que o Nginx recuse o abuso antes de ele chegar ao Node.
+# ---------------------------------------------------------------------------
+
+# Zonas de limite. Ficam no contexto http, fora do server.
+# Coloque estas tres linhas em /etc/nginx/nginx.conf, dentro de http { }:
+#
+#   limit_req_zone  $binary_remote_addr zone=babel_req:10m rate=10r/s;
+#   limit_conn_zone $binary_remote_addr zone=babel_con:10m;
+#   map $http_upgrade $connection_upgrade { default upgrade; '' close; }
+#
+# O map e o que faz o WebSocket conviver com keep-alive: mandar
+# Connection "upgrade" fixo quebra as requisicoes HTTP comuns.
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name SEU_DOMINIO;
+    # O certbot acrescenta aqui o redirecionamento para HTTPS.
+
+    # A chamada exige contexto seguro: sem HTTPS o navegador nao entrega
+    # camera nem microfone, e o WebRTC nao sai do lugar.
+
+    # Corpo de requisicao: o servidor nao recebe upload nenhum. Qualquer coisa
+    # acima disso e abuso, e o Nginx corta antes de o Node alocar memoria.
+    client_max_body_size        64k;
+    client_body_buffer_size     16k;
+    large_client_header_buffers 4 8k;
+
+    # Slowloris: cabecalho ou corpo entregues byte a byte para segurar soquete.
+    client_body_timeout   15s;
+    client_header_timeout 15s;
+    send_timeout          30s;
+
+    # Nao anunciar a versao do Nginx.
+    server_tokens off;
+
+    # Conexoes simultaneas por IP. Uma chamada usa uma; o resto e aba aberta.
+    limit_conn babel_con 12;
+    limit_req_status 429;
+    limit_conn_status 429;
+
+    # O caminho do WebSocket tem regras proprias: poucas aberturas, mas cada
+    # uma dura a chamada inteira.
+    location /ws {
+        limit_req zone=babel_req burst=10 nodelay;
+
+        proxy_pass http://127.0.0.1:SUA_PORTA;
+        proxy_http_version 1.1;
+
+        # Sem estes dois cabecalhos o WebSocket nao passa, e sem WebSocket nao
+        # ha sinalizacao nem traducao: a chamada simplesmente nao acontece.
+        proxy_set_header Upgrade    $http_upgrade;
+        proxy_set_header Connection $connection_upgrade;
+
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        # A conexao fica aberta durante toda a chamada. O padrao de 60s
+        # derruba a ligacao no meio da conversa.
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
+
+        # Audio em blocos de 100 ms nao pode esperar o buffer encher.
+        proxy_buffering off;
+    }
+
+    location / {
+        limit_req zone=babel_req burst=30 nodelay;
+
+        proxy_pass http://127.0.0.1:SUA_PORTA;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade    $http_upgrade;
+        proxy_set_header Connection $connection_upgrade;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
+        proxy_buffering off;
+    }
+
+    # Metricas internas nunca devem sair para a internet. Com EXPOSE_HEALTH=1
+    # este endpoint devolve salas, participantes e sessoes ativas.
+    location = /api/health {
+        allow 127.0.0.1;
+        deny  all;
+        proxy_pass http://127.0.0.1:SUA_PORTA;
+        proxy_set_header Host $host;
+    }
+}
+
+# ---------------------------------------------------------------------------
+# Depois do certbot, confira no bloco 443 que estas linhas existem:
+#
+#   ssl_protocols       TLSv1.2 TLSv1.3;
+#   ssl_prefer_server_ciphers off;
+#   ssl_session_cache   shared:SSL:10m;
+#
+# Os cabecalhos de seguranca (CSP, HSTS, X-Frame-Options e companhia) ja saem
+# do proprio Node, montados por server/security.js. Nao repita aqui: cabecalho
+# duplicado com valores diferentes e tratado de forma imprevisivel pelos
+# navegadores. Se preferir centraliza-los no Nginx, use proxy_hide_header para
+# remover os do Node antes de acrescentar os seus.
+#
+# No .env do servidor, com este Nginx na frente:
+#   TRUST_PROXY=1
+#   STRICT_ORIGIN=1
+#   ALLOWED_ORIGINS=https://SEU_DOMINIO
+#   ALLOW_NO_ORIGIN=0
+#   HOST=127.0.0.1        <- o Node so escuta local; quem fala com a internet
+#                            e o Nginx. Sem isso a porta continua exposta e o
+#                            TLS e a limitacao de taxa viram contornaveis.
+# ---------------------------------------------------------------------------
